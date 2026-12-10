@@ -39,6 +39,14 @@ The Modbus TCP interface is the recommended integration path for Loxone,
 PLCs, building EMS, and PV controllers today. See **[modbus.md](modbus.md)**
 for the full register map, status and error codes, and control examples.
 
+## Finding the Nova on the network
+
+Every Nova answers to **`nova.local`** (multicast DNS / Bonjour) on the network
+it is connected to, so integrations can use that name instead of an IP address
+that DHCP may change. Where a system cannot resolve `.local` names, use the IP
+address (the Nova is listed as `nova` among the router's DHCP clients) and
+reserve it in the router. Details: [modbus.md § Transport](modbus.md#transport).
+
 ## Platform guides
 
 | Platform      | Guide                                                  |

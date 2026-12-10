@@ -56,11 +56,21 @@ what.
 |----------------|-------------------------------------------------------------------|
 | Role           | Modbus TCP **Server** (Slave)                                      |
 | Port           | `502`                                                              |
-| IP address     | the IP of the Nova device                                         |
+| Host           | `nova.local` (mDNS), or the Nova's IP address (see below)         |
 | Unit ID        | `1`                                                                |
 | Register type  | Holding registers only                                            |
 | Function codes | `FC03` read, `FC06` write single, `FC16` write multiple           |
 | Base addressing| `0` (protocol address `0` = register `40001`)                     |
+
+**Finding the Nova.** The Nova announces itself on the local network as
+`nova.local` over multicast DNS (mDNS / Bonjour), and the name stays the same
+when DHCP gives it a different IP address. Clients that cannot resolve `.local`
+names (many PLCs and some Modbus libraries) need the IP address instead: the
+Nova appears as `nova` in the router's DHCP client list, and `ping nova.local`
+from a computer on the same network shows it. Reserve that address in the
+router's DHCP server. The name only resolves on the same network segment
+(not across VLANs or from a guest Wi-Fi), and there can be only one Nova per
+network.
 
 Register numbers in this document are **decimal protocol addresses**. If your
 client counts registers from `40001`, add `40001`: register `10` is `40011`.

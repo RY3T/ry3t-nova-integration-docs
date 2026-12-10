@@ -14,8 +14,10 @@ Die Konfiguration der Software auf dem RY3T Nova erfolgt durch RY3T direkt.
 > kommunizieren darf, intern freigeben muss. Bitte teilen Sie RY3T diese
 > IP-Adresse mit (support@ry3t.com).
 >
-> Reservieren Sie im Router ebenfalls die IP-Adresse des RY3T Nova, damit der
-> Solar Manager ihn immer unter derselben Adresse erreicht.
+> Der RY3T Nova ist im Netzwerk unter dem Namen `nova.local` erreichbar
+> (siehe unten). Wird statt des Namens die IP-Adresse verwendet, reservieren
+> Sie diese im Router, damit der Solar Manager den RY3T Nova immer unter
+> derselben Adresse erreicht.
 
 ## Einstellungen am Solar Manager
 
@@ -23,9 +25,30 @@ Die Konfiguration der Software auf dem RY3T Nova erfolgt durch RY3T direkt.
 
 Fügen Sie ein neues "Gerät hinzufügen" und wählen Sie "Warmwasser".
 Wählen Sie danach aus der Liste den "RY3T Nova".
-Geben Sie die IP-Adresse des RY3T Nova ein.
+Geben Sie als Adresse `nova.local` ein.
 Parametrieren Sie das Gerät wie gewünscht.
 Speichern Sie danach die Einstellungen.
+
+### Adresse des RY3T Nova
+
+Der RY3T Nova meldet sich im Netzwerk selbst unter dem Namen `nova.local`
+(Multicast-DNS, wie Drucker oder AirPlay-Geräte). Der Name bleibt gleich,
+auch wenn der Router dem RY3T Nova später eine andere IP-Adresse zuteilt.
+Pro Netzwerk darf nur ein RY3T Nova angeschlossen sein, sonst ist der Name
+doppelt vergeben.
+
+Nimmt der Solar Manager `nova.local` nicht an oder findet er den RY3T Nova
+damit nicht, verwenden Sie die IP-Adresse:
+
+- Im Router erscheint der RY3T Nova in der Geräteliste als `nova`; dort
+  steht seine IP-Adresse.
+- Von einem Computer im selben Netzwerk zeigt `ping nova.local` die Adresse.
+
+Reservieren Sie diese IP-Adresse dann im DHCP-Server des Routers.
+
+Solar Manager und RY3T Nova müssen im selben Netzwerk sein (nicht im
+Gäste-WLAN oder einem anderen VLAN): Der Name `nova.local` wird nur dort
+gefunden.
 
 ### Anzahl Miner
 
