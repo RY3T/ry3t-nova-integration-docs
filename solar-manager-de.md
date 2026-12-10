@@ -9,11 +9,6 @@ Am RY3T Nova muss nichts konfiguriert werden.
 Die Konfiguration der Software auf dem RY3T Nova erfolgt durch RY3T direkt.
 
 > [!NOTE]
-> Die IP-Adresse des Solar Managers muss im Router im DHCP-Server fix
-> reserviert werden, da RY3T die IP-Adressen, mit denen der RY3T Nova
-> kommunizieren darf, intern freigeben muss. Bitte teilen Sie RY3T diese
-> IP-Adresse mit (support@ry3t.com).
->
 > Der RY3T Nova ist im Netzwerk unter dem Namen `nova.local` erreichbar
 > (siehe unten). Wird statt des Namens die IP-Adresse verwendet, reservieren
 > Sie diese im Router, damit der Solar Manager den RY3T Nova immer unter
