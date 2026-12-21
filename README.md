@@ -29,15 +29,27 @@ temperatures, fan state, pool connectivity, uptime, and error status.
 
 ## Integration surfaces
 
-| Surface       | Status      | Documentation                  |
-|---------------|-------------|--------------------------------|
-| **Modbus TCP**| Available   | **[modbus.md](modbus.md)**     |
-| MQTT          | Planned     | —                              |
-| HTTP REST API | Planned     | —                              |
+| Surface           | Port        | Status                | Documentation                      |
+|-------------------|-------------|-----------------------|------------------------------------|
+| **Modbus TCP**    | `502`       | Available             | **[modbus.md](modbus.md)**         |
+| **HTTP REST API** | `80`        | Available             | **[rest-api.md](rest-api.md)**     |
+| **MQTT**          | `1883`/`1884` | On request from RY3T | **[mqtt.md](mqtt.md)**             |
 
-The Modbus TCP interface is the recommended integration path for Loxone,
-PLCs, building EMS, and PV controllers today. See **[modbus.md](modbus.md)**
-for the full register map, status and error codes, and control examples.
+Which one to use:
+
+- **Modbus TCP** — Loxone, PLCs, building EMS and PV controllers (Solar
+  Manager and similar). The full register map, status and error codes, and
+  control examples are in [modbus.md](modbus.md).
+- **HTTP REST API** — your own dashboards and scripts. JSON over HTTP, with
+  everything Modbus has plus the **earnings estimate**, history for charts and
+  a live event stream. See [rest-api.md](rest-api.md).
+- **MQTT** — Home Assistant and other MQTT-based home automation, with
+  automatic Home Assistant discovery. RY3T switches it on for your Nova on
+  request. See [mqtt.md](mqtt.md).
+
+All three control the same cluster: the last command wins, whichever
+interface it came from. Let one system control the Nova and use the others
+for reading.
 
 ## Finding the Nova on the network
 
@@ -53,11 +65,12 @@ reserve it in the router. Details: [modbus.md § Transport](modbus.md#transport)
 |---------------|--------------------------------------------------------|
 | Solar Manager | [solar-manager-de.md](solar-manager-de.md) (Deutsch)   |
 
-## What you can do over the interface
+## What you can do over the interfaces
 
 - **Read** the cluster's overall state and a per-miner breakdown: hashrate,
   power (target and actual), temperatures, fans, pool connection, uptime,
-  firmware, and a detailed error status.
+  firmware, and a detailed error status. Over the REST API also the
+  estimated earnings and history.
 - **Control** the cluster: start it, stop it, and set a single power target
   that it distributes across its miners.
 
